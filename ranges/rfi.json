@@ -1,0 +1,8 @@
+{
+  "_comment": "Rangos de apertura (Raise First In) por posicion, 6-max cash 100bb. Ajustables a gusto.",
+  "UTG": ["77+", "ATs+", "KQs", "AJo+"],
+  "MP":  ["66+", "A9s+", "KTs+", "QJs", "JTs", "ATo+", "KQo"],
+  "CO":  ["44+", "A2s+", "K9s+", "Q9s+", "J9s+", "T9s", "98s", "A9o+", "KTo+", "QJo"],
+  "BTN": ["22+", "A2s+", "K2s+", "Q7s+", "J7s+", "T7s+", "96s+", "86s+", "76s", "65s", "A2o+", "K7o+", "Q9o+", "J9o+", "T9o"],
+  "SB":  ["22+", "A2s+", "K5s+", "Q8s+", "J8s+", "T8s+", "97s+", "87s", "76s", "A2o+", "K8o+", "Q9o+", "JTo"]
+}

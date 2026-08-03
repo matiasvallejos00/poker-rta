@@ -1,0 +1,25 @@
+{
+  "_comment": "Rangos de respuesta ante un raise previo (open de un villano). Se indexan por [posicion_hero][posicion_villano]. 3bet = subir, call = pagar, fold = tirar.",
+  "BTN": {
+    "vs_UTG": {"3bet": ["QQ+", "AKs", "AKo"], "call": ["TT-77", "AQs", "AJs", "KQs"]},
+    "vs_MP":  {"3bet": ["JJ+", "AQs+", "AKo"], "call": ["TT-77", "AJs", "KQs", "AQo"]},
+    "vs_CO":  {"3bet": ["99+", "ATs+", "KQs", "AQo+"], "call": ["88-66", "A9s+", "KJs", "QJs", "JTs", "AJo+"]}
+  },
+  "CO": {
+    "vs_UTG": {"3bet": ["QQ+", "AKs", "AKo"], "call": ["TT-88", "AQs", "AJs", "KQs"]},
+    "vs_MP":  {"3bet": ["JJ+", "AQs+", "AKo"], "call": ["TT-77", "AJs", "KQs", "AQo"]}
+  },
+  "SB": {
+    "vs_UTG": {"3bet": ["QQ+", "AKs"], "call": ["JJ-99", "AQs", "AKo"]},
+    "vs_MP":  {"3bet": ["QQ+", "AKs", "AKo"], "call": ["JJ-99", "AQs", "AJs"]},
+    "vs_CO":  {"3bet": ["JJ+", "AQs+", "AKo"], "call": ["TT-77", "AJs", "KQs"]},
+    "vs_BTN": {"3bet": ["99+", "ATs+", "KQs", "AJo+"], "call": ["88-66", "A9s+", "KJs", "QJs", "JTs"]}
+  },
+  "BB": {
+    "vs_UTG": {"3bet": ["QQ+", "AKs"], "call": ["JJ-88", "AQs", "AJs", "KQs", "AQo"]},
+    "vs_MP":  {"3bet": ["JJ+", "AQs+"], "call": ["TT-77", "AJs", "KQs", "AQo", "AJo"]},
+    "vs_CO":  {"3bet": ["TT+", "AJs+", "KQs"], "call": ["99-55", "ATs", "KJs", "QJs", "JTs", "T9s", "AQo", "AJo", "KQo"]},
+    "vs_BTN": {"3bet": ["99+", "ATs+", "KQs", "AJo+"], "call": ["88-22", "A2s+", "K9s+", "Q9s+", "J9s+", "T8s+", "97s+", "87s", "76s", "A9o+", "KTo+", "QJo"]},
+    "vs_SB":  {"3bet": ["88+", "A9s+", "KTs+", "QJs", "ATo+", "KQo"], "call": ["77-22", "A2s+", "K5s+", "Q8s+", "J8s+", "T8s+", "97s+", "87s", "76s", "65s", "A5o+", "K9o+", "QTo+"]}
+  }
+}

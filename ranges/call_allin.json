@@ -1,0 +1,7 @@
+{
+  "_comment": "Rangos de call vs shove (all-in) para stacks ~15-25bb tipicos. Se usa como fallback junto al calculo de pot odds en decision_engine.py",
+  "BTN": ["77+", "A8s+", "KTs+", "QJs", "ATo+", "KQo"],
+  "CO":  ["88+", "A9s+", "KJs+", "AJo+"],
+  "SB":  ["99+", "ATs+", "KQs", "AQo+"],
+  "BB":  ["66+", "A5s+", "K9s+", "Q9s+", "JTs", "A9o+", "KTo+"]
+}
