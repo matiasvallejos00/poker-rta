@@ -31,7 +31,7 @@ SUITS = {
 }
 
 CARD_W, CARD_H = 100, 140  # se redimensiona en runtime segun la region real
-FONT_PATH_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+FONT_PATH_BOLD = r"C:\Windows\Fonts\arialbd.ttf"
 
 
 def _rank_display(rank: str) -> str:

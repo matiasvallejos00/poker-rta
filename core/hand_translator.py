@@ -80,13 +80,16 @@ def street_from_board(board_cards) -> str:
     n = len(board_cards)
     if n == 0:
         return "PREFLOP"
-    if n == 3:
+    elif n == 3:
         return "FLOP"
-    if n == 4:
+    elif n == 4:
         return "TURN"
-    if n == 5:
+    elif n == 5:
         return "RIVER"
-    raise ValueError(f"Cantidad de cartas de board invalida: {n}")
+    else:
+        # Si detecta 1, 2 o cualquier cantidad transitoria, devuelve PREFLOP 
+        # o FLOP temporalmente para evitar que el bot crashee la consola.
+        return "PREFLOP" if n < 3 else "FLOP"
 
 
 if __name__ == "__main__":

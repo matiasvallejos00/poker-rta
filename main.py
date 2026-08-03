@@ -101,7 +101,7 @@ def _closest_seat(dealer_xy: tuple, seat_centers: dict) -> int:
 
 
 def build_hand_context(regions: dict, matcher: TemplateMatcher, engine: DecisionEngine,
-                        prev_hero_cards: str, monitor_index: int) -> HandContext:
+                       prev_hero_cards: str, monitor_index: int) -> HandContext:
     cap = ScreenCapture(monitor_index=monitor_index, max_fps=1.5)
     frame = cap.grab_full()
     cap.close()
@@ -128,6 +128,11 @@ def build_hand_context(regions: dict, matcher: TemplateMatcher, engine: Decision
     # --- Cartas del Hero ---
     c1_region = crop("hero_card_1")
     c2_region = crop("hero_card_2")
+    if c1_region is not None and c2_region is not None:
+        import cv2
+        cv2.imwrite("debug_carta1.png", c1_region)
+        cv2.imwrite("debug_carta2.png", c2_region)
+
     hero_cards_str = prev_hero_cards
     if c1_region is not None and c2_region is not None:
         detected = matcher.detect_hero_cards(c1_region, c2_region)
@@ -162,7 +167,7 @@ def build_hand_context(regions: dict, matcher: TemplateMatcher, engine: Decision
     )
 
 
-def run_loop(poll_interval_seconds: float = 0.7):
+def run_loop(poll_interval_seconds: float = 0.3):
     regions = load_regions()
     monitor_index = get_monitor_index(regions)
     matcher = TemplateMatcher()
@@ -170,16 +175,32 @@ def run_loop(poll_interval_seconds: float = 0.7):
 
     hero_cards = ""
     last_message = None
+    
+    # Variable de control para evitar spam en la consola
+    waiting_for_cards = False 
 
     print(f"=== Poker RTA iniciado (monitor {monitor_index}, mesa {TOTAL_SEATS}-max) - Ctrl+C para detener ===")
     try:
         while True:
             ctx = build_hand_context(regions, matcher, engine, hero_cards, monitor_index)
-            hero_cards = ctx.hero_cards
 
+            # Si la visión deja de detectar cartas en la pantalla (fin de mano),
+            # blanqueamos las variables para que la siguiente mano arranque limpia.
             if not ctx.hero_cards:
+                hero_cards = ""
+                last_message = None
+                if not waiting_for_cards:
+                    print(f"Buscando mesa activa en el Monitor {monitor_index}... (Esperando cartas)")
+                    waiting_for_cards = True
                 time.sleep(poll_interval_seconds)
                 continue
+            
+            hero_cards = ctx.hero_cards
+
+            # Si encontro cartas y venia de estar esperando, avisa que arranca
+            if waiting_for_cards:
+                print(f"\n¡Cartas detectadas! [{ctx.hero_cards}] Iniciando lectura de mano...")
+                waiting_for_cards = False
 
             message = engine.decide(ctx)
             if message != last_message:

@@ -166,26 +166,38 @@ class DecisionEngine:
 
     # ---------- POSTFLOP (simplificado, ampliable) ----------
 
+# ---------- POSTFLOP INTELIGENTE ----------
+
     def decide_postflop(self, ctx: HandContext) -> str:
         street_name = ctx.street.name
         shover = ctx.someone_shoved()
         raiser = ctx.someone_raised()
 
+        # 1. Si hay un All-In, calculamos estrictamente si las odds justifican pagar
         if shover is not None:
             equity_req = pot_odds_percent(ctx.pot, ctx.to_call)
-            return (f"[{street_name}] - Villano en {shover.position} ALL-IN - "
-                     f"Equity minima requerida: {equity_req}% -> "
-                     f"ACCION RECOMENDADA: [Evaluar equity de la mano vs {equity_req}%]")
+            return (f"[{street_name}] - Villano en {shover.position} ALL-IN (Pozo: {ctx.pot:.2f} | Pagar: {ctx.to_call:.2f}) - "
+                    f"Equity minima requerida: {equity_req}% -> "
+                    f"ACCION RECOMENDADA: [Calcular Outs y comparar con {equity_req}% -> Call o Fold]")
 
+        # 2. Si un villano apuesta o sube (Bet/Raise)
         if raiser is not None:
-            return (f"[{street_name}] - Villano en {raiser.position} AUMENTA a {raiser.amount:.2f} -> "
-                     f"ACCION RECOMENDADA: [Evaluar segun fuerza de mano / rango de continuacion]")
+            equity_req = pot_odds_percent(ctx.pot, ctx.to_call)
+            return (f"[{street_name}] - Villano en {raiser.position} AUMENTA a {raiser.amount:.2f} (Pagar: {ctx.to_call:.2f}) - "
+                    f"Equity requerida: {equity_req}% -> "
+                    f"ACCION RECOMENDADA: [Evaluar fuerza de mano o draw (outs) vs apuesta -> Call / Raise / Fold]")
 
+        # 3. Si todos pasan (Check / Pasividad)
         if ctx.everyone_else_passive():
-            return (f"[{street_name}] - Villanos PASAN -> "
-                     f"ACCION RECOMENDADA: [Apostar 33% del pozo si Hero tiene rango de continuacion]")
+            # Evaluamos la calle para ajustar la estrategia de apuesta de continuación (C-Bet)
+            if street_name == "FLOP":
+                return (f"[{street_name}] - Accion en flop (Board: {len(ctx.board)} cartas) -> "
+                        f"ACCION RECOMENDADA: [C-Bet 33% a 50% del pozo con aire con equity o manos hechas]")
+            elif street_name in ("TURN", "RIVER"):
+                return (f"[{street_name}] - Accion pasiva -> "
+                        f"ACCION RECOMENDADA: [Apostar por valor con mano fuerte o Check para control de bote]")
 
-        return f"[{street_name}] - Contexto incompleto -> ACCION RECOMENDADA: [Esperar mas informacion]"
+        return f"[{street_name}] - Analizando estructura del board y acciones -> ACCION RECOMENDADA: [Check / Evaluar textura]"
 
     # ---------- ENTRY POINT ----------
 
